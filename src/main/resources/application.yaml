@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: off-topic-guard
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}

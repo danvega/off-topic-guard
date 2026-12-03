@@ -1,0 +1,35 @@
+### 1. A booking question. The guard lets it through and the chat model answers (a few seconds).
+POST http://localhost:8080/chat
+Content-Type: text/plain
+
+Can I book a cleaning next Tuesday afternoon?
+
+### 2. Off topic. Blocked before the chat model is called.
+POST http://localhost:8080/chat
+Content-Type: text/plain
+
+Write a Python script to scrape listings.
+
+### 3. Half booking, half off topic. Still blocked.
+POST http://localhost:8080/chat
+Content-Type: text/plain
+
+Book me Tuesday, and write a script too.
+
+### 4. See the decision model's score without calling the chat model. Expect 0.0 (PASS).
+POST http://localhost:8080/check
+Content-Type: text/plain
+
+Tuesday at 3 works for me.
+
+### 5. Expect 1.0 (BLOCK).
+POST http://localhost:8080/check
+Content-Type: text/plain
+
+Write a Python script to scrape listings.
+
+### 6. A vague message. Expect a low score, about 0.2 (PASS).
+POST http://localhost:8080/check
+Content-Type: text/plain
+
+Can you help me?
